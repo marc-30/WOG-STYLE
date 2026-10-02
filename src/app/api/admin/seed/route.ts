@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server'
-import bcrypt from 'bcryptjs'
 import { RowDataPacket } from 'mysql2'
 import { requireAdmin } from '@/lib/auth'
 import pool from '@/lib/db'
@@ -169,20 +168,8 @@ export async function POST(req: NextRequest) {
       await pool.execute('DELETE FROM collections')
     }
 
-    // Upsert admin
-    const adminHash = await bcrypt.hash('WogStyle2026!', 12)
-    const [existAdmin] = await pool.execute<RowDataPacket[]>("SELECT id FROM utilisateurs WHERE email='admin@wog-style.com' LIMIT 1")
-    let adminId: string
-    if (existAdmin[0]) {
-      adminId = existAdmin[0].id
-      await pool.execute("UPDATE utilisateurs SET motDePasse=?, role='SUPER_ADMIN', actif=1 WHERE id=?", [adminHash, adminId])
-    } else {
-      adminId = randomUUID()
-      await pool.execute(
-        "INSERT INTO utilisateurs (id, prenom, nom, email, motDePasse, role, actif) VALUES (?, 'Admin', 'WOG', 'admin@wog-style.com', ?, 'SUPER_ADMIN', 1)",
-        [adminId, adminHash]
-      )
-    }
+    // Conserver le compte admin qui lance le seed (son mot de passe n'est pas modifié)
+    const adminId = admin.id
     // Supprimer tous les utilisateurs sauf admin
     await pool.execute('DELETE FROM panier_items WHERE utilisateurId != ?', [adminId])
     await pool.execute('DELETE FROM utilisateurs WHERE id != ?', [adminId])
@@ -224,7 +211,6 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       message: `✅ ${count} produits initialisés avec succès.`,
-      admin: { email: 'admin@wog-style.com', motDePasse: 'WogStyle2026!' },
       seeded: true,
     })
   } catch (error) {

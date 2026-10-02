@@ -3,7 +3,6 @@
 import React, { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { simulerConnexion } from '@/data/test-accounts'
 import { saveAuthUser } from '@/hooks/useAuth'
 
 type Tab = 'connexion' | 'inscription'
@@ -55,24 +54,9 @@ export const ConnexionClient: React.FC = () => {
             return
           }
 
-          const compte = simulerConnexion(identifiant, motDePasse)
-          if (compte) {
-            saveAuthUser({ id: compte.id, prenom: compte.prenom, nom: compte.nom, role: compte.role })
-            router.push(compte.role === 'admin' ? '/admin' : '/profil')
-            connected = true
-            return
-          }
-
           const errData = await res.json().catch(() => ({}))
           setError(errData.error ?? 'Identifiant ou mot de passe incorrect.')
         } catch {
-          const compte = simulerConnexion(identifiant, motDePasse)
-          if (compte) {
-            saveAuthUser({ id: compte.id, prenom: compte.prenom, nom: compte.nom, role: compte.role })
-            router.push(compte.role === 'admin' ? '/admin' : '/profil')
-            connected = true
-            return
-          }
           setError('Connexion impossible. Vérifiez votre réseau.')
         }
 

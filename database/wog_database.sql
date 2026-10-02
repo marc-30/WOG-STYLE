@@ -8,7 +8,7 @@
 --
 -- COMPTE ADMIN :
 --   Email    : admin@wog-style.com
---   Mot de passe : WogStyle2026!
+--   Mot de passe : à changer après import (node scripts/admin-password.mjs)
 --
 -- PRODUITS : 16 produits (EDEN × 4, GENÈSE × 4, autres × 8)
 -- Toutes les images référencent des photos produits réelles.
@@ -190,7 +190,7 @@ INSERT INTO `collections` (`id`, `slug`, `nom`, `tagline`, `description`, `image
 
 -- ============================================================
 -- DONNÉES : Utilisateur ADMIN uniquement
--- Mot de passe : WogStyle2026!  (bcrypt rounds=12)
+-- Mot de passe : à changer après import (bcrypt rounds=12)
 -- ============================================================
 INSERT INTO `utilisateurs` (`id`, `prenom`, `nom`, `email`, `telephone`, `mot_de_passe`, `role`, `actif`) VALUES
 (1, 'Admin', 'WOG', 'admin@wog-style.com', NULL, '$2b$12$V21EAMJ3LD.q3xb242Q50.x7Poc9q1Zo04Y9uStWHvE3e45JsWS/C', 'admin', 1);

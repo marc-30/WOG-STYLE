@@ -134,7 +134,8 @@ async function main() {
 
   // Admin
   console.log('Création du compte admin...')
-  const hash = await bcrypt.hash('WogStyle2026!', 12)
+  if (!process.env.ADMIN_PASSWORD) throw new Error('Définir ADMIN_PASSWORD (ex. ADMIN_PASSWORD=... node seed-direct.mjs)')
+  const hash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 12)
   const adminUser = await prisma.utilisateur.upsert({
     where: { email: 'admin@wog-style.com' },
     update: { motDePasse: hash, role: 'ADMIN', actif: true },
@@ -144,7 +145,7 @@ async function main() {
   await prisma.panierItem.deleteMany({ where: { utilisateurId: { not: adminUser.id } } })
   const deleted = await prisma.utilisateur.deleteMany({ where: { id: { not: adminUser.id } } })
   if (deleted.count > 0) console.log(` ✓ ${deleted.count} utilisateur(s) non-admin supprimé(s)`)
-  console.log(' ✓ admin@wog-style.com / WogStyle2026!\n')
+  console.log(' ✓ admin@wog-style.com\n')
 
   // Nettoyage si nécessaire
   const existing = await prisma.produit.count()
@@ -188,7 +189,6 @@ async function main() {
 
   console.log(`\n✅ ${count} produits créés avec succès !`)
   console.log('📧 Admin : admin@wog-style.com')
-  console.log('🔑 Mot de passe : WogStyle2026!')
 }
 
 main()

@@ -85,12 +85,13 @@ Après avoir créé le schéma :
 1. Connectez-vous sur `/connexion` avec votre compte
 2. Appelez `POST /api/admin/seed` (ou via le bouton dans `/admin/produits`)
 
-Compte admin par défaut après seed :
+Compte admin : `admin@wog-style.com`. Pour changer son mot de passe :
 
-| Champ | Valeur |
-|---|---|
-| Email | admin@wog-style.com |
-| Mot de passe | WogStyle2026! |
+```bash
+node scripts/admin-password.mjs
+```
+
+Le script génère une requête SQL à exécuter dans phpMyAdmin.
 
 ---
 
